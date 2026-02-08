@@ -1,0 +1,153 @@
+<h1>HOLA MUNDO</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <!-- Configuración de caracteres -->
+    <title>Restaurante El Bonais</title>
+
+    <!-- Fuente elegante -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Open+Sans&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background-color: #1e1e1e;
+            color: white;
+            text-align: center;
+            padding: 30px 10px;
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 18px;
+            color: #d4af37;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            border-bottom: 2px solid #d4af37;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .price {
+            color: #d4af37;
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 5px;
+        }
+
+        footer {
+            background-color: #1e1e1e;
+            color: #aaa;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Restaurante El Bonais</h1>
+    <p> La mejor comida en el mojave </p>
+</header>
+
+<section>
+    <h2>Entradas</h2>
+    <div class="menu-grid">
+        {% for e in menu['entradas'] %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + e['imagen']) }}" alt="{{ e['nombre'] }}">
+            <div class="card-content">
+                <h3>{{ e['nombre'] }}</h3>
+                <div class="price">${{ e['precio'] }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <h2>Platos Principales</h2>
+    <div class="menu-grid">
+        {% for p in menu['platos_principales'] %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + p['imagen']) }}" alt="{{ p['nombre'] }}">
+            <div class="card-content">
+                <h3>{{ p['nombre'] }}</h3>
+                <div class="price">${{ p['precio'] }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <h2>Postres</h2>
+    <div class="menu-grid">
+        {% for d in menu['postres'] %}
+        <div class="card">
+            <img src="{{ url_for('static', filename='images/' + d['imagen']) }}" alt="{{ d['nombre'] }}">
+            <div class="card-content">
+                <h3>{{ d['nombre'] }}</h3>
+                <div class="price">${{ d['precio'] }}</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+<footer>
+    &copy; 2026 Restaurante El Bonais. Todos los derechos reservados. 

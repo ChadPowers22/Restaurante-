@@ -1,0 +1,4 @@
+ID de la orden: 53b31eb5-7b15-433f-8642-1e1ee6c39141
+Fecha: 2026-02-07 20:47:37
+Pedido: {'entrada': 'ensalada cesar', 'plato_principal': 'pollo a la parrilla', 'postre': 'tarta de manzana'}
+Total: $370
